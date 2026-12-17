@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Phishing Message Checker | SignalCheck</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="checker.js"></script><script defer src="app.js"></script>
+<body>
+<svg class="symbols" aria-hidden="true"><defs>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5.5 4 9 8.5 11 4.5-2 8.5-5.5 8.5-11V5Z"/><path d="m8.5 11.5 2.5 2.6 5-5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="msg" viewBox="0 0 24 24"><path d="M3 21V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7Z M7 9h10M7 13h6"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3M3 16v3q0 2 2 2h3m8 0h3q2 0 2-2v-3M2 12h20"/></symbol>
+<symbol id="clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="1.5"/><path d="M8 5H5q-1 0-1 2v13q0 2 2 2h12q2 0 2-2V7q0-2-2-2h-2"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V11m7 9V4m7 16v-6" stroke-width="3"/></symbol>
+</defs></svg>
+<header><nav><div class="brand"><span><svg><use href="#shield"/></svg></span>SignalCheck</div>
+<button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9a2.6 2.6 0 1 1 4 2.2Q12 12 12 13.5M12 17v.1"/></svg>How it works</button></nav></header>
+<main>
+<h1>Phishing Message Checker</h1>
+<p class="lead">Check an email, text, or chat message for common signs of phishing.</p>
+<div class="grid">
+<section class="input">
+<div class="row"><h2><svg><use href="#msg"/></svg><label for="message">Your message</label></h2><button id="paste"><svg><use href="#clip"/></svg>Paste</button></div>
+<div class="box"><textarea id="message" maxlength="10000" placeholder="Paste or type a suspicious message here..." spellcheck="false" autocomplete="off"></textarea>
+<div class="row"><button id="clear" hidden>Clear</button><small id="count">0 / 10,000</small></div></div>
+<div id="notice" role="alert"></div>
+<button id="check"><svg><use href="#scan"/></svg>Check message</button>
+<div class="examples">Try an example<button>Bank alert</button><button>Prize scam</button><button>Safe message</button></div>
+</section>
+<section class="analysis" aria-labelledby="title">
+<div class="row"><h2 id="title"><svg><use href="#chart"/></svg>Analysis</h2><small id="status">Waiting</small></div>
+<div id="empty"><img src="inspect.svg" alt=""><h3>Ready to check</h3><p>Enter a message and run a check to see your risk level and warning signs here.</p></div>
+<div id="results" hidden tabindex="-1"></div>
+</section>
+</div>
+<footer><svg><use href="#lock"/></svg>Private by design. Your message stays on this device.</footer>
+</main>
+<dialog aria-labelledby="about"><h2 id="about">How it works</h2>
+<p>Paste a message or select an example, then choose <b>Check message</b>. Remove any private details first.</p>
+<p>English-language rules look for urgent wording, unusual links, requests for secrets, and other common tactics. Stronger signals and combinations raise the risk rating.</p>
+<p>The checker runs locally and never opens links. It cannot verify senders, scan attachments, or prove a message is safe.</p>
+<form method="dialog"><button>Got it</button></form></dialog>
+</body></html>
